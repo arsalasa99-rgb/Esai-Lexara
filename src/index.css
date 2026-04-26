@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-maroon-100: #ef4444;
+  --color-maroon-200: #dc2626;
+  --color-maroon-300: #b91c1c;
+  --color-maroon-400: #991b1b;
+  --color-maroon-500: #7f1d1d;
+  --color-maroon-600: #450a0a;
+  
+  --color-gold-400: #f1c40f;
+  --color-gold-500: #d4ac0d;
+  
+  --color-navy: #0A0F2C;
+  --color-midnight: #1A1040;
+  --color-darkteal: #0D2137;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-rounded: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply font-body text-white overflow-hidden bg-black;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-[rgba(255,255,255,0.05)] backdrop-blur-[24px] border border-[rgba(255,255,255,0.15)] shadow-[inset_0_0_20px_rgba(255,255,255,0.02)] rounded-[24px];
+  }
+  
+  .glass-button {
+    @apply bg-[rgba(255,255,255,0.1)] backdrop-blur-md border border-[rgba(255,255,255,0.2)] shadow-lg rounded-[20px] transition-all duration-300 font-rounded;
+  }
+
+  .text-secondary {
+    @apply text-white/60;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: linear-gradient(-45deg, var(--color-navy), var(--color-maroon-500), var(--color-midnight), var(--color-maroon-600), var(--color-darkteal));
+  background-size: 400% 400%;
+  animation: aurora 20s ease infinite;
+}
+
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+input, textarea, select {
+  @apply bg-transparent outline-none font-body;
+}
